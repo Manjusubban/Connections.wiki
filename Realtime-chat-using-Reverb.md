@@ -1,4 +1,5 @@
-# Install Laravel Project
+# Install Laravel Project -  [Laravel docs Reference Link](https://laravel.com/docs/13.x/reverb)
+
 
 ``` 
 composer create-project laravel/laravel live-chat
@@ -42,6 +43,14 @@ cd live-chat
  * Run Reverb Server
       
      `php artisan reverb:start ==>  Keep this running.`
+
+      `config/reverb.php  ==> apps' => [
+    [
+        'app_id' => 'my-app-id',
+        'allowed_origins' => ['laravel.com'],
+        // ...
+    ]
+]` 
 
 #  Create Chat Tables
 
