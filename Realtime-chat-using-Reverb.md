@@ -175,4 +175,65 @@ public function user()
 }
 ```
 
+#  Important Notes Need to check  
+
+ `config/reverb.php `
+ `config/boradcasting.php`
+ ` .env`
+
+**boostrap.js** 
+
+`import Echo from 'laravel-echo';
+import Pusher from 'pusher-js';
+
+window.Pusher = Pusher;
+
+window.Echo = new Echo({
+    broadcaster: 'reverb',
+
+    key: import.meta.env.VITE_REVERB_APP_KEY,
+
+    wsHost: import.meta.env.VITE_REVERB_HOST,
+
+    wsPort: Number(import.meta.env.VITE_REVERB_PORT),
+
+    wssPort: Number(import.meta.env.VITE_REVERB_PORT),
+
+    forceTLS:   false,
+     enabledTransports: ['ws', 'wss'],
+    authEndpoint: '/broadcasting/auth',
+    withCredentials: true,
+});`
+
+`channels.php`
+
+```
+<?php
+
+use App\Models\Conversation;
+// use App\Models\Ticket;
+use Illuminate\Support\Facades\Broadcast;
+
+Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
+    return (int) $user->id === (int) $id;
+});
+
+Broadcast::channel('user_message.{conversationId}', function ($user, $conversationId) {
+    return \App\Models\Conversation::where('id', $conversationId)
+        ->where(function ($q) use ($user) {
+            $q->where('student_id', $user->id)
+              ->orWhere('trainer_id', $user->id);
+        })
+        ->exists();
+});
+```
+
+
+
+`Broadcast::channel('user_notification.{userId}', function ($user, $userId) {
+    return (int)$user->id === (int)$userId;
+});`
+
+
+
  
